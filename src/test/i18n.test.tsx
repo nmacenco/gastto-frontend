@@ -38,7 +38,9 @@ describe("locale configuration", () => {
       "Benefits",
       "Reassurance",
       "FinalCta",
-      "Footer"
+      "Footer",
+      "PrivacyPolicy",
+      "TermsOfService"
     ]);
     const raw = await readFile(resolve(process.cwd(), "messages/es.json"), "utf8");
     expect(JSON.parse(raw)).toEqual(messages);
@@ -53,8 +55,19 @@ describe("message validation", () => {
 
   it("validates and renders a second catalog without component edits", async () => {
     const {validateCatalogs} = await loadValidator();
-    expect(() => validateCatalogs({es: messages, test: testMessages}, "es")).not.toThrow();
-    renderWithMessages(<LandingPage />, testMessages);
+    const completeTestMessages = {
+      ...testMessages,
+      Footer: {
+        ...testMessages.Footer,
+        legalNavigation: messages.Footer.legalNavigation,
+        privacyPolicy: messages.Footer.privacyPolicy,
+        termsOfService: messages.Footer.termsOfService
+      },
+      PrivacyPolicy: messages.PrivacyPolicy,
+      TermsOfService: messages.TermsOfService
+    };
+    expect(() => validateCatalogs({es: messages, test: completeTestMessages}, "es")).not.toThrow();
+    renderWithMessages(<LandingPage />, completeTestMessages);
     expect(screen.getByRole("heading", {level: 1, name: "TEST localized hero title"})).toBeInTheDocument();
     expect(screen.getAllByRole("link", {name: "TEST Open Telegram"})).toHaveLength(3);
   });
