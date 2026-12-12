@@ -59,6 +59,115 @@
   "Footer": {
     "productName": "Gastto",
     "tagline": "Gastos conversados, registros organizados.",
-    "copyright": "© {year, number, ::group-off} Gastto"
+    "copyright": "© {year, number, ::group-off} Gastto",
+    "legalNavigation": "Información legal",
+    "privacyPolicy": "Política de Privacidad",
+    "termsOfService": "Condiciones del Servicio"
+  },
+  "PrivacyPolicy": {
+    "title": "Política de Privacidad",
+    "description": "Conoce cómo Gastto trata los datos necesarios para registrar y organizar tus gastos.",
+    "effectiveDate": "Última actualización: 12 de diciembre de 2026",
+    "homeLinkLabel": "Volver a Gastto",
+    "introduction": "Esta política explica cómo Gastto trata la información cuando usas el asistente para registrar gastos y conectas una hoja de cálculo. Gastto limita el uso de los datos de Google a las funciones que solicitas y los maneja conforme a la Política de Datos de Usuario de los Servicios de API de Google, incluidos sus requisitos de uso limitado.",
+    "sections": {
+      "section1": {
+        "heading": "Información que recibimos",
+        "paragraphs": {
+          "paragraph1": "Cuando usas Gastto por Telegram, recibimos el identificador de tu cuenta de mensajería y el contenido de los mensajes que envías. Gastto conserva registros de gastos que pueden incluir el mensaje original, concepto, importe, moneda, fecha, categoría, medio de pago y la hoja en la que se guardaron.",
+          "paragraph2": "Si conectas Google Sheets, solicitamos permiso de lectura de Google Drive y permiso para leer y modificar hojas de cálculo, según los permisos que aceptas. Gastto usa el acceso a Drive para localizar las hojas que puedes conectar y el acceso a Sheets para leer su estructura y guardar o deshacer los gastos que solicitas. No recibimos tu contraseña de Google."
+        }
+      },
+      "section2": {
+        "heading": "Cómo usamos la información",
+        "paragraphs": {
+          "paragraph1": "Usamos los mensajes y los datos de gastos para interpretar tu solicitud, mantener el contexto de la conversación, guardar el registro solicitado en tu hoja y en el historial interno de Gastto, y responderte. El historial interno permite funciones como consultar y deshacer registros. También usamos datos técnicos y de configuración para mantener la conexión, proteger el servicio y resolver errores.",
+          "paragraph2": "El contenido necesario para extraer o corregir un gasto puede procesarse mediante el proveedor de inteligencia artificial configurado para el servicio. Para algunas funciones, también pueden procesarse encabezados o estructura de la hoja. El proveedor activo depende de la configuración operativa. Las credenciales OAuth de Google no se envían al proveedor de inteligencia artificial."
+        }
+      },
+      "section3": {
+        "heading": "Datos de Google y uso limitado",
+        "paragraphs": {
+          "paragraph1": "Gastto almacena las credenciales de acceso de Google cifradas para mantener la conexión y actuar cuando solicitas una operación. Utilizamos los datos de Google únicamente para ofrecer las funciones de hojas de cálculo que pides. No vendemos datos de Google ni los usamos para publicidad personalizada.",
+          "paragraph2": "Gastto no entrena modelos propios con los datos obtenidos de Google. El contenido necesario para las funciones que solicitas puede ser procesado por los proveedores de inteligencia artificial indicados arriba; no les enviamos tus credenciales de Google. No compartimos datos de Google para publicidad ni fuera de los usos descritos en esta política."
+        }
+      },
+      "section4": {
+        "heading": "Almacenamiento y conservación",
+        "paragraphs": {
+          "paragraph1": "Gastto guarda en PostgreSQL la cuenta, el identificador de Telegram, el estado de la conversación, las solicitudes de acceso con su correo electrónico, las configuraciones históricas y activas de la hoja, las credenciales OAuth cifradas, los gastos (incluidos los mensajes originales) y registros operativos asociados. Estos datos se conservan mientras la cuenta siga activa; no existe un plazo general de borrado automático para el historial de gastos. Desconectar una hoja o revocar el acceso de Google no elimina por sí solo estos registros.",
+          "paragraph2": "Redis conserva colas de trabajo y datos temporales necesarios para procesar mensajes y autorizar Google. Los estados de autorización de Google vencen en 15 minutos; las claves de caché de identidad y de deduplicación de mensajes, en 24 horas; y los comprobantes HMAC de /start se guardan en PostgreSQL durante 48 horas. Los trabajos pendientes permanecen hasta que se procesan o eliminan; Gastto limita los resultados de trabajos completados o fallidos que conserva.",
+          "paragraph3": "Los registros técnicos que Gastto envía a Fly.io se usan para diagnosticar errores y proteger el servicio. Según la política de Fly.io, sus registros de salida están disponibles durante 7 días y una copia de archivo se elimina después de 30 días; las trazas muestreadas de solicitudes pueden incluir la dirección IP y conservarse hasta 60 días. El proyecto usa el plan gratuito de Supabase, sin copias diarias automáticas ni recuperación a un punto en el tiempo. Una copia creada al pausar el proyecto o una exportación manual, si existiera, requeriría una verificación y eliminación separadas. Aiven aloja Redis en producción y, según la configuración actual que nos ha confirmado el responsable del servicio, conserva sus copias de seguridad durante un día. Estas copias pueden incluir trabajos y datos temporales anteriores al borrado de una cuenta; Gastto no puede eliminarlas de forma individual antes de que venza su retención. Los datos en poder de los proveedores no desaparecen necesariamente al mismo tiempo que los datos activos de Gastto. Al deshacer un gasto, el registro interno se marca como eliminado y se conserva un evento operativo; esa acción no borra físicamente todos los datos de la cuenta."
+        }
+      },
+      "section5": {
+        "heading": "Con quién compartimos información",
+        "paragraphs": {
+          "paragraph1": "Compartimos información con Google para autenticar tu cuenta y realizar las operaciones de Drive o Google Sheets que solicitas; con Telegram para recibir tus mensajes y enviarte respuestas; con proveedores externos de inteligencia artificial para interpretar mensajes y, según la función, información de estructura de hojas; y con proveedores de infraestructura que alojan o procesan los datos necesarios para operar Gastto.",
+          "paragraph2": "Podemos divulgar información si una obligación legal válida lo requiere o si es necesario para proteger los derechos, la seguridad o el funcionamiento del servicio."
+        }
+      },
+      "section6": {
+        "heading": "Tus opciones y solicitudes",
+        "paragraphs": {
+          "paragraph1": "Puedes revocar el acceso de Gastto en las conexiones de tu cuenta de Google. Si Gastto no puede confirmar la revocación remota, elimina tú mismo la conexión desde la configuración de seguridad de Google. Revocar el acceso no borra automáticamente los registros internos de Gastto ni modifica tu hoja de cálculo.",
+          "paragraph2": "La eliminación de cuenta está habilitada en producción. Puedes solicitarla desde Configuración de Telegram con la opción Eliminar cuenta. Para confirmarla debes escribir exactamente ELIMINAR MI CUENTA en un plazo de 10 minutos. Si no puedes abrir Configuración, puedes usar /eliminar_cuenta para acceder al mismo proceso. También puedes solicitar información sobre tus datos mediante el contacto indicado abajo.",
+          "paragraph3": "Tras una confirmación válida, Gastto bloquea nuevas operaciones de la cuenta y espera a que terminen las que ya habían comenzado. Después intenta revocar el acceso en Google, elimina las credenciales locales y los datos de la cuenta que conserva Gastto, y trata de enviarte un aviso final por Telegram. El borrado no elimina ni modifica tu hoja de cálculo; una operación iniciada antes de la confirmación puede terminar mientras Gastto espera para completar el proceso. Si no podemos confirmar la revocación en Google, te indicaremos cómo retirar el acceso manualmente. Algunos comprobantes técnicos de /start pueden permanecer hasta 48 horas y ciertas marcas antiguas de deduplicación, hasta 24 horas. Los registros técnicos y las copias de seguridad de los proveedores siguen sus plazos de conservación indicados arriba."
+        }
+      },
+      "section7": {
+        "heading": "Cambios a esta política",
+        "paragraphs": {
+          "paragraph1": "Actualizaremos esta página cuando cambien de forma relevante nuestras prácticas de datos. La fecha de última actualización aparece al comienzo del documento."
+        }
+      }
+    },
+    "contactHeading": "Contacto",
+    "contactText": "Para consultas sobre privacidad o para solicitar una acción sobre tus datos, escríbenos por el chat de Gastto en Telegram:",
+    "contactLinkLabel": "Contactar a Gastto en Telegram"
+  },
+  "TermsOfService": {
+    "title": "Condiciones del Servicio",
+    "description": "Lee las condiciones para utilizar Gastto y sus funciones de registro de gastos.",
+    "effectiveDate": "Última actualización: 12 de diciembre de 2026",
+    "homeLinkLabel": "Volver a Gastto",
+    "introduction": "Al utilizar Gastto, aceptas estas condiciones. Si no estás de acuerdo, no conectes tus cuentas ni utilices el servicio.",
+    "sections": {
+      "section1": {
+        "heading": "Qué ofrece Gastto",
+        "paragraphs": {
+          "paragraph1": "Gastto es un asistente conversacional que permite enviar gastos por Telegram y organizarlos en una hoja de cálculo conectada, como Google Sheets. Sus funciones dependen de las integraciones y opciones disponibles en cada momento."
+        }
+      },
+      "section2": {
+        "heading": "Tu cuenta y tus conexiones",
+        "paragraphs": {
+          "paragraph1": "Debes tener derecho a utilizar las cuentas y hojas que conectas. Eres responsable de mantener seguras tus cuentas de Telegram y Google, revisar los permisos que concedes y revocar el acceso si dejas de usar la integración.",
+          "paragraph2": "Eres responsable de revisar que los gastos se hayan interpretado y guardado correctamente. Antes de tomar decisiones financieras, comprueba la información en tu propia hoja."
+        }
+      },
+      "section3": {
+        "heading": "Uso aceptable",
+        "paragraphs": {
+          "paragraph1": "No debes usar Gastto para actividades ilegales, intentar acceder a cuentas o datos de otras personas, interferir con el servicio ni eludir sus medidas de seguridad. Utiliza el servicio solo con información que tengas derecho a procesar."
+        }
+      },
+      "section4": {
+        "heading": "Disponibilidad y limitaciones",
+        "paragraphs": {
+          "paragraph1": "Gastto depende de servicios de terceros, como Telegram, Google y proveedores de infraestructura. La disponibilidad, los permisos o las funciones pueden cambiar y pueden producirse interrupciones. Gastto puede cometer errores al interpretar un mensaje; no ofrece asesoramiento financiero, contable ni fiscal y no sustituye la revisión de tus registros.",
+          "paragraph2": "Puedes dejar de usar el servicio y desconectar las integraciones cuando quieras. La desconexión no elimina automáticamente los registros que Gastto ya conserve. Puedes solicitar la eliminación de tu cuenta desde Configuración de Telegram; consulta la Política de Privacidad para conocer el proceso y sus límites."
+        }
+      },
+      "section5": {
+        "heading": "Cambios a las condiciones",
+        "paragraphs": {
+          "paragraph1": "Podemos actualizar estas condiciones cuando cambie el servicio o por motivos legales. Publicaremos la versión vigente en esta página e indicaremos su fecha de actualización. Si continúas usando Gastto después de un cambio, se aplicarán las condiciones actualizadas."
+        }
+      }
+    },
+    "contactHeading": "Contacto",
+    "contactText": "Si tienes preguntas sobre estas condiciones o el servicio, escríbenos por el chat de Gastto en Telegram:",
+    "contactLinkLabel": "Contactar a Gastto en Telegram"
   }
 }
